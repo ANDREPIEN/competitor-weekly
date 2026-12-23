@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>競品週報彙整</title>
+<meta name="claude:search" content="把歷期競品週報彙整在一頁：左邊是 PT Gaming 與 BingoPlus Slot 頁前 30 名的逐週排名對照表，看每款遊戲的名次升降、新上榜與跌出；點遊戲，右邊顯示它的玩法介紹頁。深紫底、黃色標題的節慶風格，像一個排行榜追蹤器加遊戲圖鑑。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+@font-face{font-family:"Lilita One";src:url(r/2026-12-23-pt/lilita.woff2)}
+:root{color-scheme:dark;--bg:#1a0b3d;--card:#26124f;--card2:#311862;--line:#4a2f8f;--ink:#f3eeff;--dim:#bfb2e6;--y:#ffc83d;--pink:#ff4fa3;--teal:#2fd4b5;--up:#7ee07a;--dn:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+.bunting{height:26px;background:conic-gradient(from 150deg at 50% 0,var(--pink) 0 60deg,transparent 0) 0 0/54px 26px,conic-gradient(from 150deg at 50% 0,var(--y) 0 60deg,transparent 0) 18px 0/54px 26px,conic-gradient(from 150deg at 50% 0,var(--teal) 0 60deg,transparent 0) 36px 0/54px 26px}
+header{max-width:1500px;margin:0 auto;padding:12px 16px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+h1{margin:0;font:400 clamp(32px,4.5vw,48px)/1.05 "Lilita One","Noto Sans TC",sans-serif;color:var(--y);text-shadow:0 4px 0 #c2185b}
+.tabs{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:4px}
+.tabs button{border:0;background:none;border-radius:99px;padding:8px 18px;font-weight:900;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--y);color:#2a1060}
+.sub{color:var(--dim);font-weight:700;margin-left:auto}
+main{max-width:1500px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px}
+.left{padding:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip{background:none;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+#q{flex:1 1 140px;background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:7px 14px;font-size:16px}
+#q:focus,.chip:focus-visible,.tabs button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.miss{font-size:13px;color:var(--dim);margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0 4px;width:100%}
+th{font-size:12px;color:var(--dim);font-weight:700;text-align:center;padding:2px 4px;white-space:nowrap}
+th.d{cursor:pointer;border-radius:8px}
+th.d:hover,th.d.on{color:var(--y);background:var(--card2)}
+th.d b{display:block;font-size:14px;color:var(--ink)}
+th.d.on b{color:var(--y)}
+td{background:var(--card2);padding:6px 6px;text-align:center}
+td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}
+tr.g{cursor:pointer}
+tr.g:hover td,tr.g.on td{background:#432281}
+tr.g.on td:first-child{box-shadow:inset 4px 0 0 var(--y)}
+td.nm{text-align:left;min-width:190px;border-left:6px solid var(--pc)}
+.nw{display:flex;align-items:center;gap:8px}
+td.nm img{width:34px;height:34px;border-radius:8px;flex:none;object-fit:cover;background:var(--bg)}
+td.nm div{line-height:1.2}
+td.nm small{display:block;color:var(--pc);font-weight:700;font-size:12px}
+.tg{font-size:11px;font-weight:900;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tg.i{background:var(--y);color:#2a1060}.tg.o{background:var(--teal);color:#06302a}
+.rk{font-weight:900;font-size:17px}
+.rk.t10{color:var(--y)}
+.out{color:#6d5aa8}
+.c{display:block;font-size:11px;font-weight:900}
+.c.u{color:var(--up)}.c.d{color:var(--dn)}.c.n{color:var(--pink)}
+.right{position:sticky;top:10px;height:calc(100vh - 20px);display:flex;flex-direction:column;overflow:hidden}
+.rh{padding:14px 18px;border-bottom:2px solid var(--line)}
+.rh h2{margin:0;font-size:22px;line-height:1.2}
+.rh p{margin:4px 0 0;color:var(--dim)}
+.hist{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.hist span{background:var(--bg);border-radius:10px;padding:4px 10px;font-size:13px;color:var(--dim)}
+.hist b{color:var(--ink);font-size:15px;margin-left:4px}
+.rb{flex:1;overflow:auto}
+iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+.empty{padding:22px 18px;color:var(--dim)}
+.empty h3{color:var(--ink);margin:0 0 6px}
+.wk{padding:16px 18px;display:grid;gap:12px}
+.wk .o{background:#0f3a3a;border:2px solid var(--teal);border-radius:14px;padding:10px 14px;font-weight:700}
+.btn{justify-self:start;background:var(--y);color:#2a1060;border:0;border-radius:99px;padding:9px 18px;font-weight:900;cursor:pointer;min-height:42px}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.right{position:static;height:85vh}.sub{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="bunting"></div>
+<header>
+ <h1>競品週報彙整</h1>
+ <div class="tabs" id="tabs"><button data-s="PT" aria-pressed="true">PT Gaming</button><button data-s="BP" aria-pressed="false">BingoPlus</button></div>
+ <span class="sub" id="sub">載入中…</span>
+</header>
+<main>
+ <section class="box left">
+  <div class="tools">
+   <input id="q" type="search" placeholder="搜尋遊戲或廠商" aria-label="搜尋遊戲或廠商">
+   <button class="chip" data-f="all" aria-pressed="true">全部</button>
+   <button class="chip" data-f="intro" aria-pressed="false">有玩法頁</button>
+   <button class="chip" data-f="move" aria-pressed="false">本期有變動</button>
+   <button class="chip" data-f="op" aria-pressed="false">我方 OP</button>
+  </div>
+  <p class="miss" id="miss"></p>
+  <div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  <p class="miss">名次照各站大廳 Slot 頁擺放順序；「—」代表那一期不在前 30 名。點日期看當期重點，點遊戲看玩法。</p>
+ </section>
+ <section class="box right" id="right">
+  <div class="rh" id="rh"></div>
+  <div class="rb" id="rb"></div>
+ </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PC={"JILI":"#ffb020","FaChai":"#ff5d5d","PG":"#4fc3ff","YB":"#b98cff","5G":"#ff7ad9","Live22":"#7ee07a","OP":"#2fd4b5","SP":"#ff9f6b","PS":"#c9d65a","Pragmatic Play":"#8fa2ff","PP":"#8fa2ff","JDB":"#e8e8e8","Game Zone":"#ffd84d","ACEWIN":"#ff8fb1","Vertex Play":"#9be7ff","Blaze Games":"#ff9a3c","PlayStar":"#c9d65a","Fast One":"#7fd1ae"};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const md=d=>d.slice(5).replace('-','/');
+let DATA,S='PT',F='all',sel=null;
+const site=()=>DATA.sites[S];
+function chg(g,i,dates){const d=dates[i],r=g.ranks[d];if(!r)return '';if(i===0)return '';const p=g.ranks[dates[i-1]];if(!p)return '<span class="c n">新上榜</span>';if(p===r)return '<span class="c">–</span>';return p>r?`<span class="c u">▲${p-r}</span>`:`<span class="c d">▼${r-p}</span>`}
+function moved(g,dates){const n=dates.length;if(n<2)return true;const a=g.ranks[dates[n-1]],b=g.ranks[dates[n-2]];return a!==b}
+function draw(){
+ const s=site(),dates=s.dates,q=$('q').value.trim().toLowerCase();
+ $('sub').textContent=`${s.label} · ${dates.length} 期（${md(dates[0])}～${md(dates[dates.length-1])}）· ${s.games.length} 款曾上榜`;
+ $('miss').textContent=s.missing.length?'未抓到的期數：'+s.missing.map(md).join('、')+'（連不上或登出）':'';
+ $('th').innerHTML=`<tr><th style="text-align:left">遊戲</th>${dates.map(d=>`<th class="d" data-d="${d}" title="看 ${md(d)} 當期重點">${d.slice(0,4)}<b>${md(d)}</b></th>`).join('')}</tr>`;
+ const rows=s.games.filter(g=>(F!=='intro'||g.intro)&&(F!=='op'||g.op)&&(F!=='move'||moved(g,dates))&&(!q||(g.name+' '+g.provider).toLowerCase().includes(q)));
+ $('tb').innerHTML=rows.map(g=>{const pc=PC[g.provider]||'#ccc';return `<tr class="g${sel===g.name?' on':''}" data-n="${esc(g.name)}"><td class="nm" style="--pc:${pc}"><div class="nw">${g.icon?`<img src="${esc(g.icon)}" alt="" loading="lazy">`:''}<div>${esc(g.name)}${g.intro?'<span class="tg i">玩法</span>':''}${g.op?'<span class="tg o">OP</span>':''}<small>${esc(g.provider)}</small></div></div></td>${dates.map((d,i)=>{const r=g.ranks[d];return `<td>${r?`<span class="rk${r<=10?' t10':''}">${r}</span>${chg(g,i,dates)}`:'<span class="out">—</span>'}</td>`}).join('')}</tr>`}).join('')||`<tr><td colspan="${dates.length+1}" class="empty">沒有符合的遊戲</td></tr>`;
+}
+function hist(g,dates){return `<div class="hist">${dates.map(d=>`<span>${md(d)}<b>${g.ranks[d]?'第 '+g.ranks[d]:'—'}</b></span>`).join('')}</div>`}
+function showGame(name,push=true){
+ const s=site(),g=s.games.find(x=>x.name===name);if(!g)return showWeek(s.dates[s.dates.length-1]);
+ sel=g.name;document.querySelectorAll('tr.g').forEach(t=>t.classList.toggle('on',t.dataset.n===sel));document.querySelectorAll('th.d').forEach(t=>t.classList.remove('on'));
+ const sec=Object.values(g.sec||{}).pop();
+ $('rh').innerHTML=`<h2>${esc(g.name)}</h2><p>${esc(g.provider)}${g.op?' · 我方遊戲':''}${sec?' · '+esc(sec):''} · 首次上榜 ${md(g.first)}</p>${hist(g,s.dates)}`;
+ if(g.intro){$('rb').innerHTML=`<iframe title="${esc(g.name)} 玩法介紹" src="r/${esc(g.intro.folder)}/template.html?g=${encodeURIComponent(g.intro.id)}"></iframe>`}
+ else $('rb').innerHTML=`<div class="empty"><h3>這款沒有玩法頁</h3><p>${g.op?'這是我方 OP 遊戲，週報不做玩法頁。':'玩法頁只做「新上榜」的競品遊戲；這款在週報開始前就已經在榜上。'}</p></div>`;
+ if(push)history.replaceState(null,'','#'+S.toLowerCase()+'-'+slug(g.name));
+ if(innerWidth<=960&&push)$('right').scrollIntoView({behavior:'smooth'});
+}
+function showWeek(d){
+ const s=site(),w=s.weeks[d];sel=null;
+ document.querySelectorAll('tr.g').forEach(t=>t.classList.remove('on'));document.querySelectorAll('th.d').forEach(t=>t.classList.toggle('on',t.dataset.d===d));
+ const ins=s.games.filter(g=>g.ranks[d]&&s.dates.indexOf(d)>0&&!g.ranks[s.dates[s.dates.indexOf(d)-1]]).map(g=>g.name);
+ const outs=s.dates.indexOf(d)>0?s.games.filter(g=>!g.ranks[d]&&g.ranks[s.dates[s.dates.indexOf(d)-1]]).map(g=>g.name):[];
+ $('rh').innerHTML=`<h2>${esc(s.label)} · ${esc(d.replace(/-/g,'/'))}</h2><p>${w?(w.nNew?'本期做了 '+w.nNew+' 款玩法頁':'本期沒有競品新遊戲'):'這期沒有網頁版週報'}</p>`;
+ $('rb').innerHTML=`<div class="wk">${ins.length?`<p><b style="color:var(--pink)">新上榜：</b>${ins.map(esc).join('、')}</p>`:''}${outs.length?`<p><b style="color:var(--dn)">跌出前 30：</b>${outs.map(esc).join('、')}</p>`:''}${w&&w.note?`<p>${esc(w.note)}</p>`:''}${w&&w.ours?`<div class="o">${esc(w.ours)}</div>`:''}${w?`<button class="btn" data-full="${esc(w.folder)}">看當期完整週報</button>`:''}</div>`;
+ history.replaceState(null,'','#'+S.toLowerCase());
+}
+$('rb').addEventListener('click',e=>{const b=e.target.closest('[data-full]');if(b)$('rb').innerHTML=`<iframe title="當期完整週報" src="r/${encodeURIComponent(b.dataset.full)}/template.html"></iframe>`});
+$('tb').addEventListener('click',e=>{const t=e.target.closest('tr.g');if(t)showGame(t.dataset.n)});
+$('th').addEventListener('click',e=>{const t=e.target.closest('th.d');if(t)showWeek(t.dataset.d)});
+$('q').addEventListener('input',draw);
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{F=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()}));
+function setSite(s,game){S=s;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S));draw();const st=site();const g=game&&st.games.find(x=>slug(x.name)===game);g?showGame(g.name,false):showWeek(st.dates[st.dates.length-1])}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.s!==S)setSite(b.dataset.s)});
+function route(){const h=location.hash.slice(1);const m=h.match(/^(pt|bp)(?:-(.+))?$/);setSite(m?m[1].toUpperCase():'PT',m&&m[2])}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);const cur=S.toLowerCase()+(sel?'-'+slug(sel):'');if(h!==cur)route()});
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;route()}).catch(()=>{$('sub').textContent='資料載入失敗'});
+}
+</script>
+</body>
+</html>
